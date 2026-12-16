@@ -16,7 +16,7 @@
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
-  body { background: var(--bg); color: var(--fg); padding: 16px; font-size: 14px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--fg); padding: 16px; font-size: 14px; line-height: 1.4; }
   .wrap { max-width: 1100px; margin: 0 auto; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px; margin-bottom: 16px; }
   .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
@@ -25,23 +25,16 @@
   .row { display: flex; gap: 6px; }
   .field { position: relative; flex: 1; display: flex; align-items: center; }
   .prefix { position: absolute; left: 9px; font-size: 12px; color: var(--muted-fg); pointer-events: none; }
-  input, select {
-    width: 100%; height: 34px; background: var(--bg); color: var(--fg);
-    border: 1px solid var(--border); border-radius: 6px; padding: 0 8px 0 22px;
-    font-size: 13px; outline: none; font-variant-numeric: tabular-nums; transition: border-color .15s;
-  }
+  input, select { width: 100%; height: 34px; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 0 8px 0 22px; font-size: 13px; outline: none; font-variant-numeric: tabular-nums; }
   select { padding-left: 9px; cursor: pointer; }
   input:focus, select:focus { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
   input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   input[type=number] { -moz-appearance: textfield; }
   .panel { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
   .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
-  .panel-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .panel-title { font-size: 14px; font-weight: 600; }
   .btns { display: flex; gap: 8px; }
-  button {
-    height: 32px; padding: 0 12px; border-radius: 6px; font-size: 12px; font-weight: 500;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: opacity .15s, background .15s;
-  }
+  button { height: 32px; padding: 0 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .btn-main { background: var(--primary); color: var(--primary-fg); border: 1px solid var(--primary); }
   .btn-main:hover { opacity: .9; }
   .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--border); }
@@ -59,9 +52,9 @@
   .badge { display: inline-block; margin-top: 4px; padding: 2px 6px; font-size: 11px; color: var(--muted-fg); background: var(--muted); border: 1px solid var(--border); border-radius: 4px; font-variant-numeric: tabular-nums; }
   .profit { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .sub { font-size: 12px; color: var(--muted-fg); font-variant-numeric: tabular-nums; }
-  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
   .overlay.open { display: flex; }
-  .dialog { width: 100%; max-width: 400px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 25px rgba(0,0,0,.2); }
+  .dialog { width: 100%; max-width: 400px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 25px rgba(0,0,0,.25); }
   .dialog-head { display: flex; justify-content: space-between; align-items: center; }
   .dialog-title { font-size: 15px; font-weight: 600; }
   .dialog-desc { font-size: 12px; color: var(--muted-fg); margin-top: 2px; }
@@ -73,37 +66,37 @@
   <div class="grid">
     <div class="card">
       <div class="label">Курс конвертации (1 $ в ₽)</div>
-      <div class="field"><span class="prefix">₽</span><input type="number" id="rate" value="95" step="0.1" oninput="onRate()"></div>
+      <div class="field"><span class="prefix">₽</span><input type="number" id="rate" value="95" step="0.1"></div>
       <div class="hint">Автопересчет всех полей в $ и ₽</div>
     </div>
     <div class="card">
       <div class="label">Выпуск / пополнение карты</div>
       <div class="row">
-        <div class="field"><span class="prefix">$</span><input type="number" id="cardUsd" value="2" step="0.1" oninput="syncSet('card','usd')"></div>
-        <div class="field"><span class="prefix">₽</span><input type="number" id="cardRub" value="190" step="10" oninput="syncSet('card','rub')"></div>
+        <div class="field"><span class="prefix">$</span><input type="number" id="cardUsd" value="2" step="0.1"></div>
+        <div class="field"><span class="prefix">₽</span><input type="number" id="cardRub" value="190" step="10"></div>
       </div>
       <div class="hint">Фиксированный расход на карту</div>
     </div>
     <div class="card">
       <div class="label">Комиссия площадки</div>
-      <select id="platform" onchange="onPlat()">
+      <select id="platform">
         <option value="ggsel">GGSel (2.7% шлюз + 5% площадка)</option>
         <option value="plati">Plati.Market (5% площадка + 3% вывод)</option>
         <option value="funpay">FunPay (~9% комиссия)</option>
         <option value="custom">Своя комиссия (% + фикс)</option>
       </select>
       <div class="row">
-        <div class="field"><span class="prefix">%</span><input type="number" id="feePct" value="7.7" step="0.1" oninput="calc()"></div>
-        <div class="field"><span class="prefix">$</span><input type="number" id="feeFixUsd" value="0" step="0.1" oninput="syncSet('feeFix','usd')"></div>
-        <div class="field"><span class="prefix">₽</span><input type="number" id="feeFixRub" value="0" step="1" oninput="syncSet('feeFix','rub')"></div>
+        <div class="field"><span class="prefix">%</span><input type="number" id="feePct" value="7.7" step="0.1"></div>
+        <div class="field"><span class="prefix">$</span><input type="number" id="feeFixUsd" value="0" step="0.1"></div>
+        <div class="field"><span class="prefix">₽</span><input type="number" id="feeFixRub" value="0" step="1"></div>
       </div>
       <div class="hint" id="platDesc">GGSel: 2.70% эквайринг + 5.00% комиссия агента</div>
     </div>
     <div class="card">
       <div class="label">Чистая прибыль (сверх всего)</div>
       <div class="row">
-        <div class="field"><span class="prefix">$</span><input type="number" id="profitUsd" value="5" step="0.5" oninput="syncSet('profit','usd')"></div>
-        <div class="field"><span class="prefix">₽</span><input type="number" id="profitRub" value="475" step="10" oninput="syncSet('profit','rub')"></div>
+        <div class="field"><span class="prefix">$</span><input type="number" id="profitUsd" value="5" step="0.5"></div>
+        <div class="field"><span class="prefix">₽</span><input type="number" id="profitRub" value="475" step="10"></div>
       </div>
       <div class="hint">Остается вам чистыми с продажи</div>
     </div>
@@ -113,8 +106,8 @@
     <div class="panel-head">
       <div class="panel-title">Прайс-лист подписок (Worldwide)</div>
       <div class="btns">
-        <button type="button" class="btn-ghost" onclick="resetAll()">Сброс</button>
-        <button type="button" class="btn-main" onclick="openModal()">+ Добавить позицию</button>
+        <button type="button" class="btn-ghost" id="btnReset">Сброс</button>
+        <button type="button" class="btn-main" id="btnOpenModal">+ Добавить позицию</button>
       </div>
     </div>
     <div class="scroll">
@@ -134,34 +127,34 @@
   </div>
 </div>
 
-<div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="overlay" id="modal">
   <div class="dialog">
     <div class="dialog-head">
       <div>
         <div class="dialog-title">Новая позиция</div>
         <div class="dialog-desc">Укажите название сервиса и базовую цену (Worldwide)</div>
       </div>
-      <button type="button" class="btn-del" onclick="closeModal()">✕</button>
+      <button type="button" class="btn-del" id="btnCloseX">✕</button>
     </div>
     <div>
       <div class="label" style="margin-bottom:6px">Название тарифа</div>
-      <input type="text" id="mName" style="padding-left:9px" placeholder="Например: Midjourney Basic (1 мес.)" onkeydown="if(event.key==='Enter')submitModal()">
+      <input type="text" id="mName" style="padding-left:9px" placeholder="Например: Midjourney Basic (1 мес.)">
     </div>
     <div>
       <div class="label" style="margin-bottom:6px">Стоимость Worldwide ($ / ₽)</div>
       <div class="row">
-        <div class="field"><span class="prefix">$</span><input type="number" id="mUsd" step="0.01" placeholder="10" oninput="syncModal('usd')" onkeydown="if(event.key==='Enter')submitModal()"></div>
-        <div class="field"><span class="prefix">₽</span><input type="number" id="mRub" step="1" placeholder="950" oninput="syncModal('rub')" onkeydown="if(event.key==='Enter')submitModal()"></div>
+        <div class="field"><span class="prefix">$</span><input type="number" id="mUsd" step="0.01" placeholder="10"></div>
+        <div class="field"><span class="prefix">₽</span><input type="number" id="mRub" step="1" placeholder="950"></div>
       </div>
     </div>
     <div class="dialog-foot">
-      <button type="button" class="btn-ghost" onclick="closeModal()">Отмена</button>
-      <button type="button" class="btn-main" onclick="submitModal()">Добавить в таблицу</button>
+      <button type="button" class="btn-ghost" id="btnCancelModal">Отмена</button>
+      <button type="button" class="btn-main" id="btnSubmitModal">Добавить в таблицу</button>
     </div>
   </div>
 </div>
-
 <script>
+document.addEventListener("DOMContentLoaded", function() {
   var DEF = [
     { id: 1, name: "ChatGPT Plus (1 мес.)", usd: 20 },
     { id: 2, name: "Cursor Pro (1 мес.)", usd: 20 },
@@ -171,172 +164,148 @@
   ];
   var PLATS = {
     ggsel: { pct: 7.7, fix: 0, desc: "GGSel: 2.70% эквайринг + 5.00% комиссия агента" },
-plati: { pct: 8.0, fix: 0, desc: "Plati: 5.00% комиссия площадки + 3.00% вывод" },
-funpay: { pct: 9.0, fix: 0, desc: "FunPay: ~9.00% комиссия за продажу и вывод" },
-custom: { pct: 5.0, fix: 0, desc: "Укажите свой процент и фиксированную комиссию" }
-};
-var items = JSON.parse(localStorage.getItem('sh_items')) || JSON.parse(JSON.stringify(DEF));
-function rate() {
-var r = parseFloat(document.getElementById('rate').value);
-return r > 0 ? r : 1;
-}
-function save() {
-localStorage.setItem('sh_items', JSON.stringify(items));
-localStorage.setItem('sh_cfg', JSON.stringify({
-rate: rate(),
-cardUsd: +document.getElementById('cardUsd').value || 0,
-platform: document.getElementById('platform').value,
-feePct: +document.getElementById('feePct').value || 0,
-feeFixUsd: +document.getElementById('feeFixUsd').value || 0,
-profitUsd: +document.getElementById('profitUsd').value || 0
-}));
-}
-function load() {
-var c = JSON.parse(localStorage.getItem('sh_cfg'));
-if (!c) return;
-document.getElementById('rate').value = c.rate != null ? c.rate : 95;
-document.getElementById('cardUsd').value = c.cardUsd != null ? c.cardUsd : 2;
-document.getElementById('platform').value = c.platform || 'ggsel';
-document.getElementById('feePct').value = c.feePct != null ? c.feePct : 7.7;
-document.getElementById('feeFixUsd').value = c.feeFixUsd != null ? c.feeFixUsd : 0;
-document.getElementById('profitUsd').value = c.profitUsd != null ? c.profitUsd : 5;
-document.getElementById('platDesc').innerText = PLATS[document.getElementById('platform').value].desc;
-}
-function syncSet(p, src) {
-var r = rate(), u = document.getElementById(p + 'Usd'), rub = document.getElementById(p + 'Rub');
-if (src === 'usd') rub.value = Math.round((+u.value || 0) * r);
-else u.value = +((+rub.value || 0) / r).toFixed(2);
-calc();
-}
-function onRate() {
-var r = rate();
-['card', 'feeFix', 'profit'].forEach(function(p) {
-document.getElementById(p + 'Rub').value = Math.round((+document.getElementById(p + 'Usd').value || 0) * r);
+    plati: { pct: 8.0, fix: 0, desc: "Plati: 5.00% комиссия площадки + 3.00% вывод" },
+    funpay: { pct: 9.0, fix: 0, desc: "FunPay: ~9.00% комиссия за продажу и вывод" },
+    custom: { pct: 5.0, fix: 0, desc: "Укажите свой процент и фиксированную комиссию" }
+  };
+
+  var items = JSON.parse(localStorage.getItem("sh_items")) || JSON.parse(JSON.stringify(DEF));
+  var el = function(id) { return document.getElementById(id); };
+  var rate = function() { var r = parseFloat(el("rate").value); return r > 0 ? r : 1; };
+
+  function save() {
+    localStorage.setItem("sh_items", JSON.stringify(items));
+    localStorage.setItem("sh_cfg", JSON.stringify({
+      rate: rate(), cardUsd: +el("cardUsd").value || 0, platform: el("platform").value,
+      feePct: +el("feePct").value || 0, feeFixUsd: +el("feeFixUsd").value || 0, profitUsd: +el("profitUsd").value || 0
+    }));
+  }
+
+  function load() {
+    var c = JSON.parse(localStorage.getItem("sh_cfg"));
+    if (!c) return;
+    el("rate").value = c.rate != null ? c.rate : 95;
+    el("cardUsd").value = c.cardUsd != null ? c.cardUsd : 2;
+    el("platform").value = c.platform || "ggsel";
+    el("feePct").value = c.feePct != null ? c.feePct : 7.7;
+    el("feeFixUsd").value = c.feeFixUsd != null ? c.feeFixUsd : 0;
+    el("profitUsd").value = c.profitUsd != null ? c.profitUsd : 5;
+    el("platDesc").innerText = PLATS[el("platform").value].desc;
+  }
+
+  function syncSet(p, src) {
+    var r = rate(), u = el(p + "Usd"), rub = el(p + "Rub");
+    if (src === "usd") rub.value = Math.round((+u.value || 0) * r);
+    else u.value = +((+rub.value || 0) / r).toFixed(2);
+    calc();
+  }
+
+  function draw() {
+    var r = rate(), tb = el("tbody");
+    tb.innerHTML = "";
+    items.forEach(function(i) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><input class="in-name" type="text" data-id="' + i.id + '"></td>' +
+        '<td><div class="in-cost">' +
+          '<div class="field"><span class="prefix">$</span><input type="number" step="0.01" class="in-usd" data-id="' + i.id + '" value="' + i.usd + '"></div>' +
+          '<div class="field"><span class="prefix">₽</span><input type="number" step="1" class="in-rub" data-id="' + i.id + '" value="' + Math.round(i.usd * r) + '"></div>' +
+        '</div></td>' +
+        '<td id="out-p-' + i.id + '"></td>' +
+        '<td id="out-m-' + i.id + '"></td>' +
+        '<td><button type="button" class="btn-del" data-del="' + i.id + '">✕</button></td>';
+      tr.querySelector(".in-name").value = i.name;
+      tb.appendChild(tr);
+    });
+  }
+
+  function calc() {
+    save();
+    var r = rate(), card = +el("cardUsd").value || 0, pct = (+el("feePct").value || 0) / 100;
+    var fix = +el("feeFixUsd").value || 0, prof = +el("profitUsd").value || 0, plat = el("platform").value;
+
+    items.forEach(function(i) {
+      var pCell = el("out-p-" + i.id), mCell = el("out-m-" + i.id);
+      if (!pCell || !mCell) return;
+      var net = i.usd + card + fix + prof;
+      var finUsd = pct < 1 ? net / (1 - pct) : net;
+      var info = plat === "ggsel"
+        ? "Покрытие: 2.7% шлюз ($" + (finUsd * 0.027).toFixed(2) + ") + 5% GGSel ($" + (finUsd * 0.05).toFixed(2) + ") + карта ($" + card.toFixed(2) + ")"
+        : "Покрытие: " + (pct * 100).toFixed(1) + "% площадка ($" + (finUsd - net + fix).toFixed(2) + ") + карта ($" + card.toFixed(2) + ")";
+      pCell.innerHTML = '<div class="price">$' + finUsd.toFixed(2) + ' / ' + Math.round(finUsd * r) + ' ₽</div><div class="badge">' + info + '</div>';
+      mCell.innerHTML = '<div class="profit">+$' + prof.toFixed(2) + '</div><div class="sub">+' + Math.round(prof * r) + ' ₽</div>';
+    });
+  }
+
+  /* Events */
+  el("rate").addEventListener("input", function() {
+    var r = rate();
+    ["card", "feeFix", "profit"].forEach(function(p) { el(p + "Rub").value = Math.round((+el(p + "Usd").value || 0) * r); });
+    document.querySelectorAll(".in-rub").forEach(function(inp) {
+      var it = items.find(function(x) { return x.id == inp.dataset.id; });
+      if (it) inp.value = Math.round(it.usd * r);
+    });
+    calc();
+  });
+
+  ["card", "feeFix", "profit"].forEach(function(p) {
+    el(p + "Usd").addEventListener("input", function() { syncSet(p, "usd"); });
+    el(p + "Rub").addEventListener("input", function() { syncSet(p, "rub"); });
+  });
+
+  el("feePct").addEventListener("input", calc);
+  el("platform").addEventListener("change", function() {
+    var p = PLATS[this.value];
+    el("feePct").value = p.pct; el("feeFixUsd").value = p.fix; el("platDesc").innerText = p.desc;
+    syncSet("feeFix", "usd");
+  });
+
+  el("tbody").addEventListener("input", function(e) {
+    var id = +e.target.dataset.id, it = items.find(function(x) { return x.id === id; });
+    if (!it) return;
+    if (e.target.classList.contains("in-name")) { it.name = e.target.value; save(); }
+    if (e.target.classList.contains("in-usd")) {
+      it.usd = parseFloat(e.target.value) || 0;
+      e.target.closest("tr").querySelector(".in-rub").value = Math.round(it.usd * rate());
+      calc();
+    }
+    if (e.target.classList.contains("in-rub")) {
+      it.usd = +((parseFloat(e.target.value) || 0) / rate()).toFixed(2);
+      e.target.closest("tr").querySelector(".in-usd").value = it.usd;
+      calc();
+    }
+  });
+
+  el("tbody").addEventListener("click", function(e) {
+    var btn = e.target.closest("[data-del]");
+    if (!btn) return;
+    items = items.filter(function(x) { return x.id !== +btn.dataset.del; });
+    draw(); calc();
+  });
+
+  /* Modal Events */
+  var openM = function() { el("mName").value = ""; el("mUsd").value = ""; el("mRub").value = ""; el("modal").classList.add("open"); setTimeout(function() { el("mName").focus(); }, 30); };
+  var closeM = function() { el("modal").classList.remove("open"); };
+  var submitM = function() {
+    var maxId = items.reduce(function(m, x) { return x.id > m ? x.id : m; }, 0);
+    items.push({ id: maxId + 1, name: el("mName").value.trim() || "Новая подписка", usd: parseFloat(el("mUsd").value) || 0 });
+    closeM(); draw(); calc();
+  };
+
+  el("btnOpenModal").addEventListener("click", openM);
+  el("btnCloseX").addEventListener("click", closeM);
+  el("btnCancelModal").addEventListener("click", closeM);
+  el("btnSubmitModal").addEventListener("click", submitM);
+  el("modal").addEventListener("click", function(e) { if (e.target === this) closeM(); });
+  el("mUsd").addEventListener("input", function() { el("mRub").value = this.value === "" ? "" : Math.round((+this.value || 0) * rate()); });
+  el("mRub").addEventListener("input", function() { el("mUsd").value = this.value === "" ? "" : +((+this.value || 0) / rate()).toFixed(2); });
+  ["mName", "mUsd", "mRub"].forEach(function(id) { el(id).addEventListener("keydown", function(e) { if (e.key === "Enter") submitM(); }); });
+  el("btnReset").addEventListener("click", function() { items = JSON.parse(JSON.stringify(DEF)); localStorage.removeItem("sh_items"); draw(); calc(); });
+
+  load();
+  ["card", "feeFix", "profit"].forEach(function(p) { el(p + "Rub").value = Math.round((+el(p + "Usd").value || 0) * rate()); });
+  draw(); calc();
 });
-items.forEach(function(i) {
-var el = document.getElementById('irub-' + i.id);
-if (el) el.value = Math.round(i.usd * r);
-});
-calc();
-}
-function onPlat() {
-var p = PLATS[document.getElementById('platform').value];
-document.getElementById('feePct').value = p.pct;
-document.getElementById('feeFixUsd').value = p.fix;
-document.getElementById('platDesc').innerText = p.desc;
-syncSet('feeFix', 'usd');
-}
-function openModal() {
-document.getElementById('mName').value = '';
-document.getElementById('mUsd').value = '';
-document.getElementById('mRub').value = '';
-document.getElementById('modal').classList.add('open');
-setTimeout(function() { document.getElementById('mName').focus(); }, 30);
-}
-function closeModal() {
-document.getElementById('modal').classList.remove('open');
-}
-function syncModal(src) {
-var r = rate(), u = document.getElementById('mUsd'), rub = document.getElementById('mRub');
-if (src === 'usd') rub.value = u.value === '' ? '' : Math.round((+u.value || 0) * r);
-else u.value = rub.value === '' ? '' : +((+rub.value || 0) / r).toFixed(2);
-}
-function submitModal() {
-var name = document.getElementById('mName').value.trim() || 'Новая подписка';
-var usd = parseFloat(document.getElementById('mUsd').value) || 0;
-var maxId = 0;
-for (var k = 0; k < items.length; k++) {
-if (items[k].id > maxId) maxId = items[k].id;
-}
-items.push({ id: maxId + 1, name: name, usd: usd });
-closeModal();
-draw();
-calc();
-}
-function delRow(id) {
-items = items.filter(function(i) { return i.id !== id; });
-draw();
-calc();
-}
-function setName(id, val) {
-var it = items.find(function(i) { return i.id === id; });
-if (it) { it.name = val; save(); }
-}
-function setCost(id, src, val) {
-var it = items.find(function(i) { return i.id === id; });
-if (!it) return;
-var r = rate(), v = parseFloat(val) || 0;
-if (src === 'usd') {
-it.usd = v;
-document.getElementById('irub-' + id).value = Math.round(v * r);
-} else {
-it.usd = +(v / r).toFixed(2);
-document.getElementById('iusd-' + id).value = it.usd;
-}
-calc();
-}
-function resetAll() {
-items = JSON.parse(JSON.stringify(DEF));
-localStorage.removeItem('sh_items');
-draw();
-calc();
-}
-function draw() {
-var r = rate(), tb = document.getElementById('tbody');
-tb.innerHTML = '';
-items.forEach(function(i) {
-var tr = document.createElement('tr');
-var td1 = document.createElement('td');
-var inpName = document.createElement('input');
-inpName.className = 'in-name';
-inpName.type = 'text';
-inpName.value = i.name;
-inpName.oninput = function(e) { setName(i.id, e.target.value); };
-td1.appendChild(inpName);
-var td2 = document.createElement('td');
-td2.innerHTML = '' +
-'$' +
-'₽' +
-'';
-var td3 = document.createElement('td');
-td3.id = 'out-p-' + i.id;
-var td4 = document.createElement('td');
-td4.id = 'out-m-' + i.id;
-var td5 = document.createElement('td');
-td5.innerHTML = '✕';
-tr.append(td1, td2, td3, td4, td5);
-tb.appendChild(tr);
-});
-}
-function calc() {
-save();
-var r = rate();
-var card = +document.getElementById('cardUsd').value || 0;
-var pct = (+document.getElementById('feePct').value || 0) / 100;
-var fix = +document.getElementById('feeFixUsd').value || 0;
-var prof = +document.getElementById('profitUsd').value || 0;
-var plat = document.getElementById('platform').value;
-items.forEach(function(i) {
-var pCell = document.getElementById('out-p-' + i.id);
-var mCell = document.getElementById('out-m-' + i.id);
-if (!pCell || !mCell) return;
-var net = i.usd + card + fix + prof;
-var finUsd = pct < 1 ? net / (1 - pct) : net;
-var finRub = finUsd * r;
-var info = '';
-if (plat === 'ggsel') {
-info = 'Покрытие: 2.7% шлюз ($' + (finUsd * 0.027).toFixed(2) + ') + 5% GGSel ($' + (finUsd * 0.05).toFixed(2) + ') + карта ($' + card.toFixed(2) + ')';
-} else {
-var feeTotal = finUsd - net + fix;
-info = 'Покрытие: ' + (pct * 100).toFixed(1) + '% площадка ($' + feeTotal.toFixed(2) + ') + карта ($' + card.toFixed(2) + ')';
-}
-pCell.innerHTML = '$' + finUsd.toFixed(2) + ' / ' + Math.round(finRub) + ' ₽' + info + '';
-mCell.innerHTML = '+$' + prof.toFixed(2) + '+' + Math.round(prof * r) + ' ₽';
-});
-}
-load();
-['card', 'feeFix', 'profit'].forEach(function(p) {
-document.getElementById(p + 'Rub').value = Math.round((+document.getElementById(p + 'Usd').value || 0) * rate());
-});
-draw();
-calc();
+</script>
+</body>
+</html>
