@@ -3,205 +3,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Price calculator</title>
+<title>Pricing Calculator</title>
 <style>
   :root {
-    --bg: #ffffff;
-    --surface: #f7f7f5;
-    --border: #e3e2e0;
-    --text: #37352f;
-    --muted: #787774;
-    --accent: #2383e2;
-    --green: #0f7b6c;
+    --bg: #ffffff; --fg: #09090b; --muted: #f4f4f5; --muted-fg: #71717a;
+    --border: #e4e4e7; --primary: #18181b; --primary-fg: #fafafa; --radius: 8px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #191919;
-      --surface: #202020;
-      --border: #2f2f2f;
-      --text: #e6e6e6;
-      --muted: #9b9a97;
-      --accent: #529cca;
-      --green: #4dab9a;
+      --bg: #09090b; --fg: #fafafa; --muted: #27272a; --muted-fg: #a1a1aa;
+      --border: #27272a; --primary: #fafafa; --primary-fg: #18181b;
     }
   }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; font-size: 14px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
-  .dual-input { display: flex; gap: 6px; align-items: center; }
-  .input-wrap { position: relative; flex: 1; }
-  .input-wrap span { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+  body { background: var(--bg); color: var(--fg); padding: 16px; font-size: 14px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+  .label { font-size: 12px; font-weight: 500; color: var(--muted-fg); }
+  .hint { font-size: 11px; color: var(--muted-fg); }
+  .row { display: flex; gap: 6px; }
+  .field { position: relative; flex: 1; display: flex; align-items: center; }
+  .prefix { position: absolute; left: 9px; font-size: 12px; color: var(--muted-fg); pointer-events: none; }
   input, select {
-    width: 100%; padding: 7px 8px 7px 22px; border: 1px solid var(--border); border-radius: 6px;
-    background: var(--bg); color: var(--text); font-size: 13px; outline: none;
+    width: 100%; height: 34px; background: var(--bg); color: var(--fg);
+    border: 1px solid var(--border); border-radius: 6px; padding: 0 8px 0 22px;
+    font-size: 13px; outline: none; font-variant-numeric: tabular-nums; transition: border-color .15s;
   }
-  select { padding-left: 8px; }
-  input:focus, select:focus { border-color: var(--accent); }
-  .sub-note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
-  table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { background: var(--surface); font-size: 12px; color: var(--muted); font-weight: 600; }
-  .price-main { font-weight: 600; font-size: 14px; }
-  .price-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .breakdown { font-size: 11px; color: var(--muted); margin-top: 4px; background: var(--surface); padding: 4px 6px; border-radius: 4px; display: inline-block; }
-  .profit { color: var(--green); font-weight: 600; }
+  select { padding-left: 9px; cursor: pointer; }
+  input:focus, select:focus { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
+  .panel { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
+  .panel-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .btns { display: flex; gap: 8px; }
+  button {
+    height: 32px; padding: 0 12px; border-radius: 6px; font-size: 12px; font-weight: 500;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: opacity .15s, background .15s;
+  }
+  .btn-main { background: var(--primary); color: var(--primary-fg); border: 1px solid var(--primary); }
+  .btn-main:hover { opacity: .9; }
+  .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--muted); }
+  .btn-del { width: 30px; height: 30px; padding: 0; background: transparent; color: var(--muted-fg); border: 1px solid transparent; }
+  .btn-del:hover { background: var(--muted); color: var(--fg); border-color: var(--border); }
+  .scroll { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th { height: 38px; padding: 0 14px; font-size: 12px; font-weight: 500; color: var(--muted-fg); background: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .in-name { padding-left: 9px; font-weight: 500; min-width: 165px; }
+  .in-cost { display: flex; gap: 6px; min-width: 165px; }
+  .price { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; margin-top: 4px; padding: 2px 6px; font-size: 11px; color: var(--muted-fg); background: var(--muted); border: 1px solid var(--border); border-radius: 4px; font-variant-numeric: tabular-nums; }
+  .profit { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sub { font-size: 12px; color: var(--muted-fg); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
-
-<div class="grid">
-  <!-- Курс -->
-  <div class="card">
-    <label>Курс конвертации (1 $ в ₽)</label>
-    <div class="input-wrap">
-      <span>₽</span>
-      <input type="number" id="rate" value="95" step="0.5" oninput="recalcFromRate()">
+<div class="wrap">
+  <div class="grid">
+    <div class="card">
+      <div class="label">Курс конвертации (1 $ в ₽)</div>
+      <div class="field"><span class="prefix">₽</span><input type="number" id="rate" value="95" step="0.1" oninput="onRate()"></div>
+      <div class="hint">Автопересчет всех полей в $ и ₽</div>
     </div>
-    <div class="sub-note">Используется для мгновенного пересчета всех полей</div>
+    <div class="card">
+      <div class="label">Выпуск / пополнение карты</div>
+      <div class="row">
+        <div class="field"><span class="prefix">$</span><input type="number" id="cardUsd" value="2" step="0.1" oninput="syncSet('card','usd')"></div>
+        <div class="field"><span class="prefix">₽</span><input type="number" id="cardRub" value="190" step="10" oninput="syncSet('card','rub')"></div>
+      </div>
+      <div class="hint">Фиксированный расход на карту</div>
+    </div>
+    <div class="card">
+      <div class="label">Комиссия площадки</div>
+      <select id="platform" onchange="onPlat()">
+        <option value="ggsel">GGSel (2.7% шлюз + 5% площадка)</option>
+        <option value="plati">Plati.Market (5% площадка + 3% вывод)</option>
+        <option value="funpay">FunPay (~9% комиссия)</option>
+        <option value="custom">Своя комиссия (% + фикс)</option>
+      </select>
+      <div class="row">
+        <div class="field"><span class="prefix">%</span><input type="number" id="feePct" value="7.7" step="0.1" oninput="calc()"></div>
+        <div class="field"><span class="prefix">$</span><input type="number" id="feeFixUsd" value="0" step="0.1" oninput="syncSet('feeFix','usd')"></div>
+        <div class="field"><span class="prefix">₽</span><input type="number" id="feeFixRub" value="0" step="1" oninput="syncSet('feeFix','rub')"></div>
+      </div>
+      <div class="hint" id="platDesc">GGSel: 2.70% эквайринг + 5.00% комиссия агента</div>
+    </div>
+    <div class="card">
+      <div class="label">Чистая прибыль (сверх всего)</div>
+      <div class="row">
+        <div class="field"><span class="prefix">$</span><input type="number" id="profitUsd" value="5" step="0.5" oninput="syncSet('profit','usd')"></div>
+        <div class="field"><span class="prefix">₽</span><input type="number" id="profitRub" value="475" step="10" oninput="syncSet('profit','rub')"></div>
+      </div>
+      <div class="hint">Остается вам чистыми с продажи</div>
+    </div>
   </div>
 
-  <!-- Выпуск карты -->
-  <div class="card">
-    <label>Выпуск / пополнение карты</label>
-    <div class="dual-input">
-      <div class="input-wrap"><span>$</span><input type="number" id="cardUsd" value="2" step="0.1" oninput="sync('card', 'usd')"></div>
-      <div class="input-wrap"><span>₽</span><input type="number" id="cardRub" value="190" step="10" oninput="sync('card', 'rub')"></div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Прайс-лист подписок (Worldwide)</div>
+      <div class="btns">
+        <button class="btn-ghost" onclick="resetAll()">Сброс</button>
+        <button class="btn-main" onclick="addRow()">+ Добавить позицию</button>
+      </div>
     </div>
-    <div class="sub-note">Фиксированный расход на 1 заказ</div>
-  </div>
-
-  <!-- Площадка -->
-  <div class="card">
-    <label>Площадка и её комиссия</label>
-    <select id="platform" onchange="onPlatformChange()">
-      <option value="ggsel">GGSel (2.7% эквайринг + 5% площадка)</option>
-      <option value="plati">Plati.Market (5% площадка + 3% вывод)</option>
-      <option value="funpay">FunPay (~9% комиссия сервиса)</option>
-      <option value="custom">Своя комиссия (% + фикс)</option>
-    </select>
-    <div class="dual-input" style="margin-top:6px;">
-      <div class="input-wrap"><span>%</span><input type="number" id="feePct" value="7.7" step="0.1" oninput="render()"></div>
-      <div class="input-wrap"><span>$</span><input type="number" id="feeFixUsd" value="0" step="0.1" oninput="sync('feeFix', 'usd')"></div>
-      <div class="input-wrap"><span>₽</span><input type="number" id="feeFixRub" value="0" step="1" oninput="sync('feeFix', 'rub')"></div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Название тарифа</th>
+            <th>Стоимость Worldwide ($ / ₽)</th>
+            <th>Какую цену ставить (разбивка расходов)</th>
+            <th>Чистая прибыль</th>
+            <th style="width:42px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
     </div>
-    <div class="sub-note" id="platformDesc">GGSel: 2.70% (платежный шлюз) + 5.00% (комиссия агента)</div>
-  </div>
-
-  <!-- Чистая прибыль -->
-  <div class="card">
-    <label>Желаемая чистая прибыль</label>
-    <div class="dual-input">
-      <div class="input-wrap"><span>$</span><input type="number" id="profitUsd" value="5" step="0.5" oninput="sync('profit', 'usd')"></div>
-      <div class="input-wrap"><span>₽</span><input type="number" id="profitRub" value="475" step="10" oninput="sync('profit', 'rub')"></div>
-    </div>
-    <div class="sub-note">Останется вам чистыми после всех вычетов</div>
   </div>
 </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>Сервис и тариф</th>
-      <th>Базовая цена (Worldwide)</th>
-      <th>Какую цену ставить (и разбивка расходов)</th>
-      <th>Чистая прибыль</th>
-    </tr>
-  </thead>
-  <tbody id="tableBody"></tbody>
-</table>
-
 <script>
-  const plans = [
-    { name: "ChatGPT Plus (1 мес.)", usd: 20 },
-    { name: "Cursor Pro (1 мес.)", usd: 20 },
-    { name: "Claude Pro / Code (1 мес.)", usd: 20 },
-    { name: "Notion Plus (1 мес.)", usd: 12 },
-    { name: "CapCut Pro (1 мес.)", usd: 9.99 }
+  const DEF = [
+    { id: 1, name: "ChatGPT Plus (1 мес.)", usd: 20 },
+    { id: 2, name: "Cursor Pro (1 мес.)", usd: 20 },
+    { id: 3, name: "Claude Code / Pro (1 мес.)", usd: 20 },
+    { id: 4, name: "Notion Plus (1 мес.)", usd: 12 },
+    { id: 5, name: "CapCut Pro (1 мес.)", usd: 9.99 }
   ];
-
-  const platforms = {
-    ggsel: { pct: 7.7, fix: 0, desc: "GGSel: 2.70% (эквайринг) + 5.00% (комиссия площадки)" },
-    plati: { pct: 8.0, fix: 0, desc: "Plati: ~5.00% (комиссия площадки) + 3.00% (вывод)" },
-    funpay: { pct: 9.0, fix: 0, desc: "FunPay: ~9.00% (комиссия за продажу и вывод)" },
+  const PLATS = {
+    ggsel: { pct: 7.7, fix: 0, desc: "GGSel: 2.70% эквайринг + 5.00% комиссия агента" },
+    plati: { pct: 8.0, fix: 0, desc: "Plati: 5.00% комиссия площадки + 3.00% вывод" },
+    funpay: { pct: 9.0, fix: 0, desc: "FunPay: ~9.00% комиссия за продажу и вывод" },
     custom: { pct: 5.0, fix: 0, desc: "Укажите свой процент и фиксированную комиссию" }
   };
 
-  function getRate() { return parseFloat(document.getElementById('rate').value) || 1; }
+  let items = JSON.parse(localStorage.getItem('sh_items')) || JSON.parse(JSON.stringify(DEF));
 
-  function sync(prefix, source) {
-    const rate = getRate();
-    const usdEl = document.getElementById(prefix + 'Usd');
-    const rubEl = document.getElementById(prefix + 'Rub');
-    if (source === 'usd') {
-      rubEl.value = ((parseFloat(usdEl.value) || 0) * rate).toFixed(0);
-    } else {
-      usdEl.value = ((parseFloat(rubEl.value) || 0) / rate).toFixed(2);
-    }
-    render();
+  function rate() { const r = parseFloat(document.getElementById('rate').value); return r > 0 ? r : 1; }
+
+  function save() {
+    localStorage.setItem('sh_items', JSON.stringify(items));
+    localStorage.setItem('sh_cfg', JSON.stringify({
+      rate: rate(),
+      cardUsd: +document.getElementById('cardUsd').value || 0,
+      platform: document.getElementById('platform').value,
+      feePct: +document.getElementById('feePct').value || 0,
+      feeFixUsd: +document.getElementById('feeFixUsd').value || 0,
+      profitUsd: +document.getElementById('profitUsd').value || 0
+    }));
   }
 
-  function recalcFromRate() {
-    ['card', 'feeFix', 'profit'].forEach(p => sync(p, 'usd'));
+  function load() {
+    const c = JSON.parse(localStorage.getItem('sh_cfg'));
+    if (!c) return;
+    document.getElementById('rate').value = c.rate ?? 95;
+    document.getElementById('cardUsd').value = c.cardUsd ?? 2;
+    document.getElementById('platform').value = c.platform ?? 'ggsel';
+    document.getElementById('feePct').value = c.feePct ?? 7.7;
+    document.getElementById('feeFixUsd').value = c.feeFixUsd ?? 0;
+    document.getElementById('profitUsd').value = c.profitUsd ?? 5;
+    document.getElementById('platDesc').innerText = PLATS[document.getElementById('platform').value].desc;
   }
 
-  function onPlatformChange() {
-    const p = platforms[document.getElementById('platform').value];
-    document.getElementById('feePct').value = p.pct;
-    document.getElementById('feeFixUsd').value = p.fix;
-    document.getElementById('platformDesc').innerText = p.desc;
-    sync('feeFix', 'usd');
+  function syncSet(p, src) {
+    const r = rate(), u = document.getElementById(p + 'Usd'), rub = document.getElementById(p + 'Rub');
+    if (src === 'usd') rub.value = Math.round((+u.value || 0) * r);
+    else u.value = +((+rub.value || 0) / r).toFixed(2);
+    calc();
   }
 
-  function render() {
-    const rate = getRate();
-    const cardUsd = parseFloat(document.getElementById('cardUsd').value) || 0;
-    const feePct = (parseFloat(document.getElementById('feePct').value) || 0) / 100;
-    const feeFixUsd = parseFloat(document.getElementById('feeFixUsd').value) || 0;
-    const profitUsd = parseFloat(document.getElementById('profitUsd').value) || 0;
-    const platKey = document.getElementById('platform').value;
-
-    const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = '';
-
-    plans.forEach(item => {
-      // Формула: (Себестоимость + Карта + Фикс.комиссия + Прибыль) / (1 - % площадки)
-      const netNeededUsd = item.usd + cardUsd + feeFixUsd + profitUsd;
-      const finalUsd = feePct < 1 ? netNeededUsd / (1 - feePct) : netNeededUsd;
-      const finalRub = finalUsd * rate;
-      const totalFeeUsd = finalUsd - netNeededUsd + feeFixUsd;
-
-      let breakdownText = '';
-      if (platKey === 'ggsel') {
-        const eqUsd = finalUsd * 0.027;
-        const agUsd = finalUsd * 0.05;
-        breakdownText = `Включено: 2.7% шлюз ($${eqUsd.toFixed(2)}) + 5% GGSel ($${agUsd.toFixed(2)}) + карта ($${cardUsd.toFixed(2)})`;
-      } else {
-        breakdownText = `Включено: комиссия площадки ${(feePct*100).toFixed(1)}% ($${totalFeeUsd.toFixed(2)}) + карта ($${cardUsd.toFixed(2)})`;
-      }
-
-      tbody.innerHTML += `
-        <tr>
-          <td><strong>${item.name}</strong></td>
-          <td>
-            <div class="price-main">$${item.usd.toFixed(2)}</div>
-            <div class="price-sub">${Math.round(item.usd * rate)} ₽</div>
-          </td>
-          <td>
-            <div class="price-main">$${finalUsd.toFixed(2)} / ${Math.round(finalRub)} ₽</div>
-            <div class="breakdown">${breakdownText}</div>
-          </td>
-          <td>
-            <div class="profit">+$${profitUsd.toFixed(2)}</div>
-            <div class="price-sub">+${Math.round(profitUsd * rate)} ₽</div>
-          </td>
-        </tr>
-      `;
+  function onRate() {
+    const r = rate();
+    ['card', 'feeFix', 'profit'].forEach(p => {
+      document.getElementById(p + 'Rub').value = Math.round((+document.getElementById(p + 'Usd').value || 0) * r);
     });
+    items.forEach(i => {
+      const el = document.getElementById('irub-' + i.id);
+      if (el) el.value = Math.round(i.usd * r);
+    });
+    calc();
   }
 
-  render();
-</script>
-</body>
-</html>
+  function onPlat() {
+const p = PLATS[document.getElementById('platform').value];
+document.getElementById('feePct').value = p.pct;
+document.getElementById('feeFixUsd').value = p.fix;
+document.getElementById('platDesc').innerText = p.desc;
+syncSet('feeFix', 'usd');
+}
+function addRow() {
+const id = items.length ? Math.max(...items.map(i => i.id)) + 1 : 1;
+items.push({ id, name: "Новый тариф", usd: 10 });
+draw(); calc();
+}
+function delRow(id) {
+items = items.filter(i => i.id !== id);
+draw(); calc();
+}
+function setName(id, val) {
+const it = items.find(i => i.id === id);
+if (it) { it.name = val; save(); }
+}
+function setCost(id, src, val) {
+const it = items.find(i => i.id === id);
+if (!it) return;
+const r = rate(), v = parseFloat(val) || 0;
+if (src === 'usd') {
+it.usd = v;
+document.getElementById('irub-' + id).value = Math.round(v * r);
+} else {
+it.usd = +(v / r).toFixed(2);
+document.getElementById('iusd-' + id).value = it.usd;
+}
+calc();
+}
+function resetAll() {
+items = JSON.parse(JSON.stringify(DEF));
+localStorage.removeItem('sh_items');
+draw(); calc();
+}
+function draw() {
+const r = rate(), tb = document.getElementById('tbody');
+tb.innerHTML = items.map(i => `
+<input class="in-name" type="text" value="{i.name.replace(/"/g, '&quot;')}" oninput="setName({i.id}, this.value)">
+✕`).join('');
+}
+function calc() {
+save();
+const r = rate();
+const card = +document.getElementById('cardUsd').value || 0;
+const pct = (+document.getElementById('feePct').value || 0) / 100;
+const fix = +document.getElementById('feeFixUsd').value || 0;
+const prof = +document.getElementById('profitUsd').value || 0;
+const plat = document.getElementById('platform').value;
+items.forEach(i => {
+const pCell = document.getElementById('out-p-' + i.id);
+const mCell = document.getElementById('out-m-' + i.id);
+if (!pCell || !mCell) return;
+const net = i.usd + card + fix + prof;
+const finUsd = pct < 1 ? net / (1 - pct) : net;
+const finRub = finUsd * r;
+let info = '';
+if (plat === 'ggsel') {
+info = Покрытие: 2.7% шлюз ($${(finUsd * 0.027).toFixed(2)}) + 5% GGSel ($${(finUsd * 0.05).toFixed(2)}) + карта ($${card.toFixed(2)});
+} else {
+const feeTotal = finUsd - net + fix;
+info = Покрытие: ${(pct * 100).toFixed(1)}% площадка ($${feeTotal.toFixed(2)}) + карта ($${card.toFixed(2)});
+}
+pCell.innerHTML = <div class="price">$${finUsd.toFixed(2)} / ${Math.round(finRub)} ₽</div><div class="badge">${info}</div>;
+mCell.innerHTML = <div class="profit">+$${prof.toFixed(2)}</div><div class="sub">+${Math.round(prof * r)} ₽</div>;
+});
+}
+load();
+['card', 'feeFix', 'profit'].forEach(p => {
+document.getElementById(p + 'Rub').value = Math.round((+document.getElementById(p + 'Usd').value || 0) * rate());
+});
+draw();
+calc();
